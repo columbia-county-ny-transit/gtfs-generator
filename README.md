@@ -19,9 +19,18 @@ Apps and live trackers download it from that URL, so keep the file name and loca
 
 ## How to edit the feed
 
-1. Open the feed in the editor: [edit.gtfs.zone](https://edit.gtfs.zone/#load=https://raw.githubusercontent.com/columbia-county-ny-transit/gtfs-generator/main/columbia_county_gtfs.zip)
-2. Make changes, then export the feed as a ZIP
-3. On GitHub, upload the exported file as `columbia_county_gtfs.zip`, replacing the existing one
+You need write access to this repository. If GitHub asks you to fork it, stop and ask a maintainer for access instead.
+
+1. Open the current feed in the editor: [edit.gtfs.zone](https://edit.gtfs.zone/#load=https://raw.githubusercontent.com/columbia-county-ny-transit/gtfs-generator/main/columbia_county_gtfs.zip)
+2. Make your changes, then export the feed. Your browser downloads a ZIP file.
+3. Rename the downloaded file to exactly `columbia_county_gtfs.zip` (underscores, not dashes). The editor may name it something else, such as `columbia-county_gtfs.zip`, and a file with any other name is ignored by apps and the website.
+4. Go to https://github.com/columbia-county-ny-transit/gtfs-generator and click **Add file**, then **Upload files**.
+5. Drag `columbia_county_gtfs.zip` onto the page. It replaces the existing file because the name is the same.
+6. Under **Commit changes**, write a short description of what you changed (for example "Change operator to First Student").
+7. Choose **Commit directly to the `main` branch** and click **Commit changes**.
+8. Open the **Actions** tab. Within a few minutes "Validate GTFS" and "Deploy site to Pages" should both show a green check. A red X on "Validate GTFS" means the feed has an error: open the run to see it, fix it in the editor and upload again.
+
+If you would rather have someone review the change first, choose **Create a new branch for this commit and start a pull request** in step 7. The pull request's "Files changed" tab should list only `columbia_county_gtfs.zip`.
 
 Every change to the ZIP is checked by the [MobilityData GTFS validator](https://github.com/MobilityData/gtfs-validator). The result is in the repository's Actions tab, and the run fails if the feed has errors.
 
@@ -65,17 +74,12 @@ The Monday, Wednesday and Thursday buses come from "County Bus Routes" on the co
 - Wednesday: the Ancramdale, Route 22 and Farm Rd pickups come from buswhere's stop locations. The "8:45 to 10:30 drop at Greenport area stores" window is modelled as drop-off only stops at Fairview Plaza, ShopRite and Walmart, timed by drive time from Farm Rd. The 1:15 PM return picks up at Walmart, ShopRite and Fairview Plaza and drops off at the morning stops. Downtown Hillsdale (Routes 22 & 23) is not in the schedule; it is added after Farm Rd with an estimated time, since buswhere's Copake route runs through it on the way to Greenport.
 - Thursday: Livingston Trailer Park is taken to be Livingston Mobile Home Park, 649 County Route 19. Dutch Village is at 440 Route 66. Whittiers (S/R 66) is left out because its location is unknown. The 10:50 return to Greenport Manor also serves Dutch Village.
 - Wednesday and Thursday 10:30 Hudson loop: Hudson AMTRAK, Providence Hall (N 2nd & Columbia), Warren St, Green St, then Fairview Plaza ("Route 9 malls" and the Wednesday lunch stop).
-
-Open questions:
-
-- Where is Whittiers (S/R 66)?
-- Which buses run on holidays? The feed currently removes all service on US federal holidays and Easter.
-- GPS from October 2026 has the Albany Commuter C (AM) southbound running 5 to 13 minutes early and B (PM) southbound 7 to 10 minutes late. The feed keeps the published times.
+- Holidays: all service is removed on US federal holidays and Easter. Bus GPS showed no service on Columbus Day (October 12, 2026) or Thanksgiving (November 26, 2026).
 
 ## Sources
 
 - Shopping Shuttle: brochure effective March 9, 2023
-- Hudson-Albany Commuter Shuttle: brochure effective May 20, 2019. Southbound in Hudson, the feed uses the N 7th & Columbia and N 3rd & Columbia stops; the brochure lists 7th & Warren and 3rd & Warren.
+- Hudson-Albany Commuter Shuttle: brochure effective May 20, 2019. Southbound in Hudson, the feed uses the N 7th & Columbia and N 3rd & Columbia stops; the brochure lists 7th & Warren and 3rd & Warren. Bus GPS from October 2026 has the C (AM) southbound running 5 to 13 minutes early and the B (PM) southbound 7 to 10 minutes late; the feed keeps the published times.
 - Chatham-Hudson: brochure effective June 2025. 5th & Warren and Columbia Memorial Health are not in the brochure, so their times are estimated (`timepoint=0`).
 
 ## Contact
