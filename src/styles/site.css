@@ -525,6 +525,43 @@ details[open] .rt-flags {
 .maplibregl-popup-content {
   color: #222;
 }
+/* MapLibre's buttons without Pico's button padding, border and colors */
+.maplibregl-ctrl-group button,
+.maplibregl-popup .maplibregl-popup-close-button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background-color: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+}
+.maplibregl-ctrl-group button {
+  width: 29px;
+  height: 29px;
+}
+.maplibregl-popup .maplibregl-popup-content {
+  padding: 0.6rem 2.25rem 0.6rem 0.75rem;
+}
+.maplibregl-popup .maplibregl-popup-close-button {
+  top: 0.25rem;
+  right: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--pico-border-radius);
+  font-size: 1.25rem;
+}
+.maplibregl-popup .maplibregl-popup-close-button:hover {
+  background-color: var(--grey-band);
+}
+.maplibregl-popup .maplibregl-popup-close-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
 
 /* Fares and holidays */
 .fare-list {
